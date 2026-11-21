@@ -353,7 +353,9 @@ async function criar({
                 codigo,
                 empresa_id,
                 setor_id,
-                setor.auditor_id,
+                // Registra quem está autenticado e executou esta auditoria;
+                // não confundir com o auditor designado para o setor.
+                usuario_id,
                 observacao_geral || null,
                 tipo,
                 tipo === 'extraordinaria' ? motivo_extraordinaria.trim() : null,

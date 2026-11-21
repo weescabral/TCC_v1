@@ -670,30 +670,26 @@ function coletarRespostas() {
   ];
 
   const respostas = [];
+  const pendentes = [];
+
+  // Limpa marcações anteriores e coleta todas as respostas antes de validar.
+  blocos.forEach((bloco) => bloco.classList.remove('criterio-pendente'));
 
   for (const bloco of blocos) {
-    const criterioId = Number(
-      bloco.dataset.criterioId
-    );
-
-    const notaSelecionada = bloco.querySelector(
-      'input[type="radio"]:checked'
-    );
-
-    const observacao = bloco
-      .querySelector('.observacao-criterio')
-      .value
-      .trim();
+    const criterioId = Number(bloco.dataset.criterioId);
+    const notaSelecionada = bloco.querySelector('input[type="radio"]:checked');
+    const observacao = bloco.querySelector('.observacao-criterio').value.trim();
+    const titulo = bloco.querySelector('h3').textContent.trim();
 
     if (!notaSelecionada) {
-      const titulo = bloco
-        .querySelector('h3')
-        .textContent
-        .trim();
-
-      throw new Error(
-        `Selecione uma nota para o critério "${titulo}".`
-      );
+      pendentes.push({ bloco, titulo });
+      // Preserva observações e qualquer resposta já registrada localmente.
+      estado.respostasLocais[criterioId] = {
+        ...(estado.respostasLocais[criterioId] || {}),
+        nota: null,
+        observacao
+      };
+      continue;
     }
 
     const resposta = {
@@ -706,8 +702,21 @@ function coletarRespostas() {
       nota: resposta.nota,
       observacao: resposta.observacao
     };
-
     respostas.push(resposta);
+  }
+
+  if (pendentes.length) {
+    pendentes.forEach(({ bloco }) => bloco.classList.add('criterio-pendente'));
+    salvarEstadoAuditoria();
+
+    const quantidade = pendentes.length;
+    const nomes = pendentes.slice(0, 3).map(({ titulo }) => `“${titulo}”`).join(', ');
+    const complemento = quantidade > 3 ? ` e mais ${quantidade - 3}` : '';
+    const erro = new Error(
+      `Você ainda possui ${quantidade} ${quantidade === 1 ? 'pergunta sem resposta' : 'perguntas sem resposta'} neste senso. Preencha ${nomes}${complemento} antes de continuar.`
+    );
+    erro.primeiroCriterioPendente = pendentes[0].bloco;
+    throw erro;
   }
 
   return respostas;
@@ -843,7 +852,11 @@ async function salvarEtapaAtual(evento) {
   try {
     respostas = coletarRespostas();
   } catch (erro) {
-    mostrarMensagem(erro.message);
+    mostrarMensagem(erro.message, 'erro');
+    if (erro.primeiroCriterioPendente) {
+      erro.primeiroCriterioPendente.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      erro.primeiroCriterioPendente.querySelector('input[type="radio"]')?.focus({ preventScroll: true });
+    }
     return;
   }
 

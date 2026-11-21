@@ -3619,3 +3619,37 @@ html[data-theme="escuro"] .notification-dot.has-notifications { border-color: #1
 /* Histórico: botões dos rascunhos alinhados na mesma linha */
 .history-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px; }
 .history-actions .history-delete-draft { margin-left:auto; min-width:150px; }
+
+
+/* Ajuste da marca na sidebar recolhida: pentágono centralizado no eixo dos ícones. */
+.sidebar-logo {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+.sidebar-logo .sidebar-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 34px;
+  flex: 0 0 28px;
+  margin: 0;
+  line-height: 1;
+}
+.sidebar:hover .sidebar-logo,
+.sidebar:focus-within .sidebar-logo {
+  justify-content: flex-start;
+}
+
+/* Destaca os critérios sem resposta sem alterar as respostas já preenchidas. */
+.criterio-checklist.criterio-pendente {
+  border-left: 4px solid #d97706;
+  padding-left: 14px;
+  background: rgba(217, 119, 6, 0.045);
+  border-radius: 8px;
+}
+html[data-theme="escuro"] .criterio-checklist.criterio-pendente {
+  background: rgba(245, 158, 11, 0.09);
+}

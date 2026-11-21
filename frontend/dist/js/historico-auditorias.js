@@ -32,7 +32,7 @@ function renderizar(lista) {
     <article class="card history-item">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
         <div><h3>${esc(a.setor_nome || 'Setor não identificado')}</h3>
-          <div class="history-meta"><span><strong>Código:</strong> ${esc(a.codigo || `AUD-${a.id}`)}</span><span><strong>Data:</strong> ${dataBR(a.data_auditoria)}</span><span><strong>Auditor:</strong> ${esc(a.auditor_nome || 'Não informado')}</span><span><strong>Tipo:</strong> ${textoTipo(a.tipo)}</span></div>
+          <div class="history-meta"><span><strong>Código:</strong> ${esc(a.codigo || `AUD-${a.id}`)}</span><span><strong>Data:</strong> ${dataBR(a.data_auditoria)}</span><span><strong>Realizada por:</strong> ${esc(a.auditor_nome || 'Não informado')}</span><span><strong>Tipo:</strong> ${textoTipo(a.tipo)}</span></div>
         </div>
         <div style="text-align:right"><span class="history-badge ${esc(a.status)}">${esc(statusLabel(a.status))}</span><h2 class="${classePercentual(a.percentual_geral)}" style="margin-top:8px">${percentual(a.percentual_geral)}</h2><small>${esc(a.classificacao || 'Sem classificação')}</small></div>
       </div>

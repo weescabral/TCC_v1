@@ -75,3 +75,9 @@ A tela `frontend/pages/planos-acao.html` agora apresenta indicadores de ações 
 Antes de usar os novos campos, faça backup do banco e execute uma única vez `backend/database/migrations/003_gestao_planos_acao.sql` no banco correto. A migration adiciona `prazo_conclusao`, `causa_raiz`, `resultado_esperado` e `atualizado_em` à tabela `planos_acao`. Não apague nem recrie a tabela existente.
 
 A tela mantém a criação automática de planos a partir das respostas críticas da auditoria. A atribuição de responsáveis permanece como o responsável já registrado na auditoria; a edição/atribuição por usuário será uma etapa posterior, após definirmos a regra de permissão para administradores e auditores.
+
+## Responsável pelo setor e autoria da auditoria
+
+Cada setor deve possuir um auditor responsável (`setores.auditor_id`). Administradores também podem ser selecionados como responsáveis, inclusive para assumir temporariamente um setor até designar outro auditor. A tabela `auditorias.usuario_id` registra exclusivamente o usuário autenticado que iniciou/executou aquela auditoria; não deve ser preenchida com `setores.auditor_id`. Alterar o responsável do setor não modifica o histórico de auditorias.
+
+Para formalizar a integridade referencial no banco Railway, consulte e execute cuidadosamente `database/migrations/002_responsavel_setor_e_autoria_auditoria.sql`. A migration exige que todos os setores existentes já tenham um responsável ativo válido antes de tornar `auditor_id` obrigatório e criar a chave estrangeira.
