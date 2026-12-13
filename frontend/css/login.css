@@ -127,3 +127,46 @@ footer .footer-logo p { margin:0; }
 
 /* Rolagem suave para os atalhos da página inicial. */
 html { scroll-behavior: smooth; }
+
+/* Responsividade mobile (tela de login) */
+@media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .header {
+    padding: 0 16px !important;
+    gap: 10px;
+  }
+
+  .header nav {
+    display: none !important;
+  }
+
+  .btn-header {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .main {
+    padding: 36px 16px 48px !important;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+  }
+
+  .info,
+  .login-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .login-card {
+    padding: 24px 18px !important;
+  }
+}

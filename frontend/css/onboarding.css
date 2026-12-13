@@ -108,3 +108,29 @@ html[data-theme="escuro"] .onboarding-feedback {
 html[data-theme="escuro"] .onboarding-footnote {
   color: #cbd5e1;
 }
+
+/* Responsividade mobile - onboarding) */
+@media (max-width: 600px) {
+  .onboarding-brand {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .onboarding-content {
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 0 20px;
+  }
+
+  .action-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .onboarding-actions .btn-text {
+    width: 100%;
+    justify-content: center;
+  }
+}
